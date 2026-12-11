@@ -1,0 +1,83 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For any real order $\\nu$ and positive real argument $u$, let $K_\\nu(u)$ be the modified Bessel function of the second kind, given by\n$$K_\\nu(u)=\\int_0^\\infty e^{-u\\cosh t}\\cosh(\\nu t)\\,dt.$$\nThe prime denotes differentiation with respect to the argument $u$ with the order $\\nu$ held fixed.",
+      "id": "integral-and-fixed-order-derivative",
+      "lean_fragment": "  let besselK (ν u : ℝ) : ℝ :=\n    ∫ t in Set.Ioi (0 : ℝ), Real.exp (-u * Real.cosh t) * Real.cosh (ν * t)\n  ∀ ν : ℝ, |ν| ≤ (1 / 2 : ℝ) →\n    StrictAntiOn (fun u : ℝ => u ^ (2 : ℕ) * deriv (besselK ν) u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real order $\\nu$ with $|\\nu|\\le \\tfrac12$, is $u\\mapsto u^2K_\\nu'(u)$ strictly decreasing on $(0,2)$? In other words, for every such $\\nu$ and every pair of real numbers $0<x<y<2$, does\n$$x^2K_\\nu'(x)>y^2K_\\nu'(y)$$\nhold?",
+      "id": "strict-decrease-for-the-full-order-range",
+      "lean_fragment": "  ∀ ν : ℝ, |ν| ≤ (1 / 2 : ℝ) →\n    StrictAntiOn (fun u : ℝ => u ^ (2 : ℕ) * deriv (besselK ν) u)\n      (Set.Ioo (0 : ℝ) 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ef1da81e0b7629ede18176b3d0196baa618af254",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the modified Bessel function of the second kind by its real integral and expresses the proposed strict decrease as a comparison at every ordered pair of arguments in the stated interval.",
+      "credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed Question Seven. The preceding discussion credits Laforgia with a bound for the logarithmic derivative.",
+      "motivation": "The original authors established strict decrease of the weighted derivative on the open unit interval for real orders of absolute value at most one half. They ask whether that decrease extends over the open interval from zero to two.",
+      "statement": "For every real order $\\nu$ with $|\\nu|\\le \\tfrac12$, is $u\\mapsto u^2K_\\nu'(u)$ strictly decreasing on $(0,2)$? In other words, for every such $\\nu$ and every pair of real numbers $0<x<y<2$, does\n$$x^2K_\\nu'(x)>y^2K_\\nu'(y)$$\nhold?",
+      "title": "Baricz–Ponnusamy–Vuorinen Question Seven on the weighted derivative of the modified Bessel function"
+    },
+    "zh": {
+      "contribution": "Lean 用实变量积分定义第二类修正贝塞尔函数，并把严格递减写成对所述开区间内每一对严格有序自变量的比较。",
+      "credit": "阿尔帕德·巴里茨、萨米纳坦·蓬努萨米和马蒂·武奥里宁提出了第七问。原文前一段将所用的对数导数上界归功于拉福尔贾。",
+      "motivation": "原作者已论证当实数阶的绝对值至多为二分之一时，加权导数在开单位区间上严格递减。第七问询问这个结论能否扩展到从零到二的开区间。",
+      "statement": "对每个满足 $|\\nu|\\le \\tfrac12$ 的实数阶 $\\nu$，函数 $u\\mapsto u^2K_\\nu'(u)$ 是否在 $(0,2)$ 上严格递减？也就是说，对每个这样的 $\\nu$ 和任意实数 $0<x<y<2$，是否都有\n$$x^2K_\\nu'(x)>y^2K_\\nu'(y)$$\n成立？",
+      "title": "巴里茨、蓬努萨米与武奥里宁关于第二类修正贝塞尔函数加权导数的第七问"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-052113-6193-ModifiedBesselWeightedDerivativeMonotonicity",
+  "review_scope": {
+    "boundary_cases": "The two half order endpoints and order zero are included. The argument endpoints zero and two are excluded. The starting point of the integral is a set of measure zero under the real volume measure.",
+    "correspondence": {
+      "conclusion": "At each fixed admissible order, the square of the smaller argument times the derivative there is strictly greater than the square of the larger argument times the derivative there.",
+      "correspondence": "The local integral is the source normalization. Applying the real derivative after partial application holds the order fixed. Strict antitonicity on the open interval gives the strict inequality in the manuscript for each ordered pair.",
+      "definitions": "Equation Three in Section Two represents the modified Bessel function of the second kind by a real integral with the exponential of minus the argument times the hyperbolic cosine of the integration variable and a factor given by the hyperbolic cosine of the order times that variable.",
+      "hypotheses": "The order is any real number of absolute value at most one half. The compared arguments are real and satisfy the strict bounds from zero to two.",
+      "reviewer": "site-review-CilNbBQqsfEpB9DHOyJJ1BQDvUh4xCXnJPRI0mmuIPU",
+      "scope": "The target is the affirmative proposition of Question Seven, which can be proved or refuted. Question Eight concerns the survival function of the gamma gamma distribution and has a separate proposition.",
+      "source_statement": "Question Seven in Section Five on printed page twelve asks whether the argument squared times the argument derivative is strictly decreasing between zero and two for every real order of absolute value at most one half."
+    },
+    "dependencies": "The frozen file imports Mathlib for the real measure integral, exponential, hyperbolic cosine, derivative and order predicate. Its local definition has the source normalization and the correspondence uses the smooth positive argument Bessel function from Section Two.",
+    "domains": "The order, arguments and integration variable are real. The source integral represents the Bessel function for every positive argument, and every argument compared in the target is positive.",
+    "nonvacuity": "Order zero is admissible, and one half and one are distinct ordered points of the comparison interval. The same order restriction is applied to both evaluations.",
+    "preparer": "site-publication-ef1da81e0b7629ede18176b3d0196baa618af254",
+    "reviewer": "site-review-CilNbBQqsfEpB9DHOyJJ1BQDvUh4xCXnJPRI0mmuIPU",
+    "source_sha256": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399",
+    "target_digest": "9d3abac358c4093d602c50c65846f2a5de02abb91141b847101136f1266be3d9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Árpád Baricz",
+      "Saminathan Ponnusamy",
+      "Matti Vuorinen"
+    ],
+    "locator": "Section Five, Question Seven, printed page twelve. The integral representation is Equation Three in Section Two, printed page two.",
+    "path": "README.md",
+    "prior_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed Question Seven. Their preceding discussion attributes the logarithmic derivative bound used for the smaller interval to Laforgia.",
+    "revision": "ef1da81e0b7629ede18176b3d0196baa618af254",
+    "sha256": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399"
+  },
+  "source_digest": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399",
+  "sources": {
+    "README.md": {
+      "sha256": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\n\ndef wishpool_target_prop : Prop :=\n  let besselK (ν u : ℝ) : ℝ :=\n    ∫ t in Set.Ioi (0 : ℝ), Real.exp (-u * Real.cosh t) * Real.cosh (ν * t)\n  ∀ ν : ℝ, |ν| ≤ (1 / 2 : ℝ) →\n    StrictAntiOn (fun u : ℝ => u ^ (2 : ℕ) * deriv (besselK ν) u)\n      (Set.Ioo (0 : ℝ) 2)\n",
+    "state": "preparing",
+    "target_digest": "9d3abac358c4093d602c50c65846f2a5de02abb91141b847101136f1266be3d9"
+  },
+  "target_id": "proposition"
+}

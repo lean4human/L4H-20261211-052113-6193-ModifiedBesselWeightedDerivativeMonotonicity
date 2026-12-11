@@ -24,6 +24,30 @@
           "value": "作者已证在同一阶数范围内，加权导数在开单位区间上严格递减。他们问，当实数阶的绝对值至多为二分之一时，严格递减的区间能否扩展到从零到二的开区间。"
         }
       },
+      "review": {
+        "boundary_cases": "The two half order endpoints and order zero are included. The argument endpoints zero and two are excluded. The starting point of the integral is a set of measure zero under the real volume measure.",
+        "correspondence": {
+          "conclusion": "At each fixed admissible order, the square of the smaller argument times the derivative there is strictly greater than the square of the larger argument times the derivative there.",
+          "correspondence": "The local integral is the source normalization. Applying the real derivative after partial application holds the order fixed. Strict antitonicity on the open interval gives the strict inequality in the manuscript for each ordered pair.",
+          "definitions": "Equation Three in Section Two represents the modified Bessel function of the second kind by a real integral with the exponential of minus the argument times the hyperbolic cosine of the integration variable and a factor given by the hyperbolic cosine of the order times that variable.",
+          "hypotheses": "The order is any real number of absolute value at most one half. The compared arguments are real and satisfy the strict bounds from zero to two.",
+          "reviewer": "site-review-CilNbBQqsfEpB9DHOyJJ1BQDvUh4xCXnJPRI0mmuIPU",
+          "scope": "The target is the affirmative proposition of Question Seven, which can be proved or refuted. Question Eight concerns the survival function of the gamma gamma distribution and has a separate proposition.",
+          "source_statement": "Question Seven in Section Five on printed page twelve asks whether the argument squared times the argument derivative is strictly decreasing between zero and two for every real order of absolute value at most one half."
+        },
+        "dependencies": "The frozen file imports Mathlib for the real measure integral, exponential, hyperbolic cosine, derivative and order predicate. Its local definition has the source normalization and the correspondence uses the smooth positive argument Bessel function from Section Two.",
+        "domains": "The order, arguments and integration variable are real. The source integral represents the Bessel function for every positive argument, and every argument compared in the target is positive.",
+        "evidence": {
+          "audit_sha256": "6e5b1cc8f6060748d0c35bfaff62e9513bbb978cce22eec8f81855b2f4b4b9b4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "01427c7faf9b0e00d051df53c314221cfd050d9a22d2d583fd4ebbb777498d43"
+        },
+        "nonvacuity": "Order zero is admissible, and one half and one are distinct ordered points of the comparison interval. The same order restriction is applied to both evaluations.",
+        "preparer": "site-publication-ef1da81e0b7629ede18176b3d0196baa618af254",
+        "reviewer": "site-review-CilNbBQqsfEpB9DHOyJJ1BQDvUh4xCXnJPRI0mmuIPU",
+        "source_sha256": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399",
+        "target_digest": "9d3abac358c4093d602c50c65846f2a5de02abb91141b847101136f1266be3d9"
+      },
       "source": {
         "authors": [
           "Árpád Baricz",
@@ -36,7 +60,7 @@
         "revision": "ef1da81e0b7629ede18176b3d0196baa618af254",
         "sha256": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d3abac358c4093d602c50c65846f2a5de02abb91141b847101136f1266be3d9"
     }
   }

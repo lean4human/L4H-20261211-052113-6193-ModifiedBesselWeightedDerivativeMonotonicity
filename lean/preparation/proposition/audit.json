@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The real volume measure gives the integration endpoint zero measure zero. The target compares only positive arguments, where the source representation is smooth.",
+      "clause": "integral-and-fixed-order-derivative",
+      "conclusion": "The local integral denotes the second kind modified Bessel function on the positive domain. The derivative in the assertion differentiates in the argument after the order has been fixed.",
+      "definitions": "The real volume integral has the source integrand with the exponential of minus the argument times hyperbolic cosine and the factor given by hyperbolic cosine of the order times the integration variable.",
+      "dependencies": "The file uses the real integral, exponential and hyperbolic cosine supplied by Mathlib. The source representation in Equation Three and the description as a solution of the differential equation justify the mathematical interpretation on positive arguments.",
+      "hypotheses": "The source representation is evaluated on the positive real argument domain. Every comparison is within that domain, including an open neighborhood of each point for differentiation.",
+      "nonvacuity": "The representation applies at positive arguments such as one half and one, for every real order including zero and both of the half orders.",
+      "quantifiers": "Equation Three holds for every real order and every positive argument. The local integral takes both arguments as real parameters, and the target specializes the order range only in its assertion.",
+      "scope_and_credit": "Section Two of the paper supplies the definition used here, with Equation Three on printed page two. The integral and the ordinary differentiation convention supply the notation for Question Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two half order endpoints and order zero satisfy the order bound. The argument endpoints zero and two and equal pairs are excluded by the open interval and strict comparison.",
+      "clause": "strict-decrease-for-the-full-order-range",
+      "conclusion": "The weighted derivative evaluated at the first argument is strictly greater than at the second. This is the strict decrease direction in Question Seven, expressed as the positive proposition asked by the authors.",
+      "definitions": "The compared function multiplies the square of the argument by the ordinary real derivative of the partially applied function from the integral clause, so both evaluations have the same fixed order.",
+      "dependencies": "The local integral and the real derivative define the function under comparison. Mathlib strict antitonicity on an open interval gives the required pointwise order comparison.",
+      "hypotheses": "Each point belongs to the open interval from zero to two and the first argument is strictly smaller than the second. These requirements recover the full chain of inequalities in the manuscript.",
+      "nonvacuity": "For example, order zero and the two arguments one half and one satisfy all the hypotheses of a strict decrease comparison.",
+      "quantifiers": "The universal real order is restricted by a nonstrict absolute value bound. At each such order strict antitonicity quantifies over every pair within the open interval whose first argument is smaller.",
+      "scope_and_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed this independent question in Section Five on printed page twelve. The scope is their full interval and full order range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01427c7faf9b0e00d051df53c314221cfd050d9a22d2d583fd4ebbb777498d43",
+  "repository": "lean4human/L4H-20261211-052113-6193-ModifiedBesselWeightedDerivativeMonotonicity",
+  "reviewer_operation": "site-review-CilNbBQqsfEpB9DHOyJJ1BQDvUh4xCXnJPRI0mmuIPU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete text of Question Seven was checked against the manuscript and Lean. Equation Three supplies the integral for every real order and positive argument. The target keeps the order fixed during differentiation, includes both allowed half order endpoints, and compares every strictly ordered pair inside the full open interval from zero to two. This is the affirmative proposition posed by the three named authors in the second arXiv version.",
+  "source_digest": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399",
+  "target_id": "proposition"
+}
