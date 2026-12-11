@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-052113-6193-ModifiedBesselWeightedDerivativeMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real order $\\nu$ with $|\\nu|\\le \\tfrac12$, is $u\\mapsto u^2K_\\nu'(u)$ strictly decreasing on $(0,2)$? In other words, for every such $\\nu$ and every pair of real numbers $0<x<y<2$, does\n$$x^2K_\\nu'(x)>y^2K_\\nu'(y)$$\nhold?",
+          "title": "Baricz–Ponnusamy–Vuorinen Question Seven on the weighted derivative of the modified Bessel function",
+          "value": "For real orders of absolute value at most one half, the authors proved strict decrease of the weighted derivative on the open unit interval. They ask whether strict decrease holds on the open interval from zero to two throughout the same order range."
+        },
+        "zh": {
+          "statement": "对每个满足 $|\\nu|\\le \\tfrac12$ 的实数阶 $\\nu$，函数 $u\\mapsto u^2K_\\nu'(u)$ 是否在 $(0,2)$ 上严格递减？也就是说，对每个这样的 $\\nu$ 和任意实数 $0<x<y<2$，是否都有\n$$x^2K_\\nu'(x)>y^2K_\\nu'(y)$$\n成立？",
+          "title": "巴里茨、蓬努萨米与武奥里宁关于第二类修正贝塞尔函数加权导数的第七问",
+          "value": "作者已证在同一阶数范围内，加权导数在开单位区间上严格递减。他们问，当实数阶的绝对值至多为二分之一时，严格递减的区间能否扩展到从零到二的开区间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Árpád Baricz",
+          "Saminathan Ponnusamy",
+          "Matti Vuorinen"
+        ],
+        "locator": "Section Five, Question Seven, printed page twelve. The integral representation is Equation Three in Section Two, printed page two.",
+        "path": "README.md",
+        "prior_credit": "Árpád Baricz, Saminathan Ponnusamy, and Matti Vuorinen posed Question Seven. Their preceding discussion attributes the logarithmic derivative bound used for the smaller interval to Laforgia.",
+        "revision": "ef1da81e0b7629ede18176b3d0196baa618af254",
+        "sha256": "bd3e476259a8a77c323a958aac01bd018897eb2521ca3223ac3aac866e256399"
+      },
+      "state": "preparing",
+      "target_digest": "9d3abac358c4093d602c50c65846f2a5de02abb91141b847101136f1266be3d9"
+    }
+  }
 }
